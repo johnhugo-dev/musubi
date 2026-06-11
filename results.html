@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Results — Musubi</title>
+  <meta name="description" content="Anonymized production deployments of Musubi agents across fintech, e-commerce, AI labs and gaming. Names withheld, numbers real." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>html{background:#07080d}</style>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body data-page="results">
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow" data-reveal>Results</p>
+      <h1 data-split>Names withheld. Numbers real.</h1>
+      <p class="page-sub" data-reveal data-delay="0.15">
+        Our clients’ operations are their edge, so we don’t trade their logos for
+        credibility. We publish the numbers instead — each study below is a live
+        production deployment, measured the way the client measures it.
+      </p>
+    </section>
+
+    <section class="section" style="padding-top:20px">
+      <div class="cases cases-2col">
+        <article class="case" data-reveal>
+          <span class="case-tag">Fintech · Series C · 2.1M customers</span>
+          <p class="case-metric"><span data-count="72">0</span><span class="unit">%</span></p>
+          <p class="case-metric-label">of support tasks completed end-to-end by agents</p>
+          <p class="case-body">
+            Tier-1 support across chat and email moved to Musubi agents with Hugo
+            specialists on disputes. First response went from four hours to instant;
+            the human team now works only the cases that deserve humans.
+          </p>
+          <dl class="case-stats">
+            <div><dt>First response</dt><dd>4 hrs → instant</dd></div>
+            <div><dt>CSAT</dt><dd>+18 pts</dd></div>
+            <div><dt>Time to production</dt><dd>13 days</dd></div>
+          </dl>
+        </article>
+
+        <article class="case" data-reveal data-delay="0.08">
+          <span class="case-tag">E-commerce · DTC · Peak season</span>
+          <p class="case-metric"><span data-count="61">0</span><span class="unit">%</span></p>
+          <p class="case-metric-label">lower cost per completed task</p>
+          <p class="case-body">
+            Order operations — WISMO, returns, exchanges, address fixes — automated
+            against live Shopify and NetSuite data. A 3.4× holiday surge was absorbed
+            with zero seasonal hires and the backlog cleared in nine days.
+          </p>
+          <dl class="case-stats">
+            <div><dt>Peak volume</dt><dd>3.4× absorbed</dd></div>
+            <div><dt>Seasonal hires</dt><dd>0</dd></div>
+            <div><dt>Backlog</dt><dd>Cleared, 9 days</dd></div>
+          </dl>
+        </article>
+
+        <article class="case" data-reveal data-delay="0.16">
+          <span class="case-tag">AI Lab · Data operations</span>
+          <p class="case-metric"><span data-count="99.2" data-dec="1">0</span><span class="unit">%</span></p>
+          <p class="case-metric-label">QA pass rate at 6× previous throughput</p>
+          <p class="case-body">
+            Annotation and enrichment pipelines run by agents, with Hugo reviewers
+            sampling ten percent of output continuously. Accuracy held above target
+            while monthly volume grew six-fold.
+          </p>
+          <dl class="case-stats">
+            <div><dt>Throughput</dt><dd>6× in 4 months</dd></div>
+            <div><dt>Human sampling</dt><dd>10% continuous</dd></div>
+            <div><dt>Rework</dt><dd>down 81%</dd></div>
+          </dl>
+        </article>
+
+        <article class="case" data-reveal data-delay="0.24">
+          <span class="case-tag">Gaming · Global · Trust &amp; safety</span>
+          <p class="case-metric"><span data-count="11">0</span><span class="unit">langs</span></p>
+          <p class="case-metric-label">covered overnight by one policy-trained agent</p>
+          <p class="case-body">
+            Player reports triaged in-language across eleven markets; severity calls
+            route to Hugo specialists in minutes. Median resolution under two minutes,
+            escalation volume down 44% as the playbook learned.
+          </p>
+          <dl class="case-stats">
+            <div><dt>Median resolution</dt><dd>under 2 min</dd></div>
+            <div><dt>Escalations</dt><dd>down 44%</dd></div>
+            <div><dt>Coverage</dt><dd>24/7, all regions</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <figure class="chart-wrap" data-reveal data-draw-trigger>
+        <svg class="chart" viewBox="0 0 720 240" preserveAspectRatio="none" role="img" aria-label="Autonomous completion rate climbing from 31 to 72 percent over six months">
+          <line x1="0" y1="200" x2="720" y2="200" class="chart-axis" />
+          <line x1="0" y1="120" x2="720" y2="120" class="chart-grid" />
+          <line x1="0" y1="40"  x2="720" y2="40"  class="chart-grid" />
+          <path data-draw class="chart-line"
+            d="M0,176 C80,170 120,168 180,150 C250,128 290,124 360,104 C430,84 470,86 540,66 C610,48 660,46 720,40" />
+          <circle class="chart-dot" cx="720" cy="40" r="5"/>
+        </svg>
+        <div class="chart-labels"><span>Week 1 · 31%</span><span>Month 6 · 72%</span></div>
+      </figure>
+
+        Methodology — figures are per-deployment, measured in the client’s own systems,
+        and reported as the client reports them internally. References available under
+        NDA during evaluation.
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

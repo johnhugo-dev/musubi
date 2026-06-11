@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Operations — Musubi</title>
+  <meta name="description" content="Musubi agents run annotation, enrichment and QA pipelines at production accuracy, with Hugo reviewers sampling continuously so quality holds as volume grows." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>html{background:#07080d}</style>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body data-page="solutions-data">
+  <main>
+    <section class="page-hero">
+      <span class="sol-hero-tag" data-reveal>Solutions · Data Operations</span>
+      <h1 data-split>Machine throughput. Team accountability.</h1>
+      <p class="page-sub" data-reveal data-delay="0.15">
+        Your models are only as good as the data behind them. Musubi agents run
+        annotation, enrichment and quality pipelines at scale — while Hugo’s reviewers,
+        who have labelled for some of the largest AI programs in the world, sample the
+        output continuously so accuracy never drifts.
+      </p>
+    </section>
+
+    <section class="band sol-band">
+      <div class="band-inner">
+        <div class="band-item" data-reveal><p class="band-num"><span data-count="99.2" data-dec="1">0</span><span class="unit">%</span></p><p class="band-label">QA pass rate at production volume</p></div>
+        <div class="band-item" data-reveal data-delay="0.1"><p class="band-num"><span data-count="6">0</span><span class="unit">×</span></p><p class="band-label">throughput growth in four months</p></div>
+        <div class="band-item" data-reveal data-delay="0.2"><p class="band-num"><span data-count="10">0</span><span class="unit">%</span></p><p class="band-label">human-sampled, continuously</p></div>
+        <div class="band-item" data-reveal data-delay="0.3"><p class="band-num"><span data-count="81">0</span><span class="unit">%</span></p><p class="band-label">less rework reaching your team</p></div>
+      </div>
+    </section>
+
+    <section class="cap">
+      <div class="cap-text" data-reveal>
+        <p class="eyebrow">What agents own</p>
+        <h2 data-split>The pipeline, end to end.</h2>
+        <p>Agents work to your labelling spec and rubric, escalate ambiguous items
+        instead of guessing, and keep a per-item record of every decision.</p>
+        <ul class="cap-list">
+          <li>Annotation and classification across text, image, audio and video</li>
+          <li>Data enrichment, normalization and entity resolution</li>
+          <li>RLHF-style preference and quality rating at scale</li>
+          <li>Golden-set QA: continuous scoring against ground truth</li>
+          <li>Ambiguity routing — unclear items go to expert reviewers, not into your dataset</li>
+        </ul>
+      </div>
+      <figure class="console vignette" data-reveal>
+        <div class="console-bar"><span class="console-dot ok"></span><span class="console-title">agent/data-02 · batch 6,000</span><span class="console-badge">99.2% QA pass</span></div>
+        <div class="console-body">
+          <div class="meter"><span class="meter-label">Labelled</span><span class="meter-bar"><i style="width:86%"></i></span><span class="meter-val">5,160 / 6,000</span></div>
+          <div class="meter"><span class="meter-label">Human-sampled</span><span class="meter-bar"><i style="width:10%" class="gold"></i></span><span class="meter-val">10% audit</span></div>
+          <div class="meter"><span class="meter-label">Accuracy</span><span class="meter-bar"><i style="width:99%" class="ok"></i></span><span class="meter-val">99.2%</span></div>
+          <div class="chip-row" style="margin-top:10px"><span class="chip">38 items → expert review</span><span class="chip chip-ok">Drift check: stable</span></div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="section sol-humans">
+      <div class="section-head" data-reveal>
+        <span class="sec-num">02</span>
+        <div>
+          <p class="eyebrow">Where humans come in</p>
+          <h2 data-split>Experts where expertise matters.</h2>
+        </div>
+      </div>
+      <div class="rails">
+        <article class="rail" data-reveal><h3>Rubric design</h3><p>Hugo’s data specialists turn your task into an unambiguous spec — the difference between 90% and 99% starts here.</p></article>
+        <article class="rail" data-reveal data-delay="0.08"><h3>Continuous sampling</h3><p>A fixed share of every batch is independently re-judged by trained reviewers; disagreement triggers recalibration.</p></article>
+        <article class="rail" data-reveal data-delay="0.16"><h3>Edge-case adjudication</h3><p>Items the agent flags as ambiguous are decided by people — and those decisions update the rubric for the next batch.</p></article>
+      </div>
+    </section>
+
+    <section class="section sol-case">
+      <article class="case" data-reveal>
+        <span class="case-tag">Field study · AI Lab · Training data</span>
+        <p class="case-metric"><span data-count="99.2" data-dec="1">0</span><span class="unit">%</span></p>
+        <p class="case-metric-label">QA pass rate held while monthly volume grew six-fold</p>
+        <p class="case-body">Annotation and enrichment pipelines run by agents with ten percent
+        continuous human sampling. Accuracy stayed above target as throughput scaled 6× in four months.</p>
+        <dl class="case-stats">
+          <div><dt>Throughput</dt><dd>6× in 4 months</dd></div>
+          <div><dt>Sampling</dt><dd>10% continuous</dd></div>
+          <div><dt>Rework</dt><dd>down 81%</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <p class="eyebrow" data-reveal>More solutions</p>
+      <div class="next-row" data-reveal>
+        <a class="next-link" href="./customer-operations.html"><span>Customer Operations</span><i>→</i></a>
+        <a class="next-link" href="./back-office.html"><span>Back Office</span><i>→</i></a>
+        <a class="next-link" href="./trust-safety.html"><span>Trust &amp; Safety</span><i>→</i></a>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
