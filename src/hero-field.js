@@ -1,4 +1,4 @@
-/* Hero field — flowing silk.
+/* Hero field, flowing silk.
    The red thread, elevated: broad ribbons of silk twist and flow across
    the hero, catching light along their folds, knotting at the centre.
    Warps toward the cursor; drifts and fades on scroll. Bold, not busy.
@@ -36,7 +36,7 @@ export function createHeroField(canvas, opts = {}) {
     let y = rb.cy * h
       + Math.sin(s * rb.freq * Math.PI * 2 + t * rb.speed + rb.phase) * rb.amp * h
       + Math.sin(s * 5.1 + t * rb.speed * 0.6 + rb.phase) * rb.amp * h * 0.28
-    // cursor warp — a travelling swell toward the pointer
+    // cursor warp, a travelling swell toward the pointer
     if (warp > 0.001 && mx >= 0) {
       const dxn = (x - mx) / w
       const g = Math.exp(-(dxn * dxn) / 0.012)
@@ -92,7 +92,7 @@ export function createHeroField(canvas, opts = {}) {
     ctx.fill()
     ctx.restore()
 
-    // fold shadow down the spine — gives the silk its turn
+    // fold shadow down the spine, gives the silk its turn
     ctx.beginPath()
     for (let i = 0; i <= N; i++) {
       const mxp = (top[i].x + bot[i].x) / 2, myp = (top[i].y + bot[i].y) / 2
@@ -101,7 +101,7 @@ export function createHeroField(canvas, opts = {}) {
     ctx.strokeStyle = `rgba(70,8,12,${a * 0.5})`
     ctx.lineWidth = 1.2; ctx.lineCap = 'round'; ctx.stroke()
 
-    // light catching the folds — bright glints where the ribbon is edge-on
+    // light catching the folds, bright glints where the ribbon is edge-on
     for (let i = 0; i <= N; i++) {
       if (sheen[i] < 0.55) continue
       const e = sheen[i]
@@ -115,7 +115,7 @@ export function createHeroField(canvas, opts = {}) {
 
     for (const rb of ribbons) drawRibbon(rb)
 
-    // the knot — luminous core where the silk gathers
+    // the knot, luminous core where the silk gathers
     const kx = 0.64 * w, ky = ribbons[1].cy * h
       + Math.sin(0.64 * ribbons[1].freq * Math.PI * 2 + t * ribbons[1].speed + ribbons[1].phase) * ribbons[1].amp * h
       - sk * h * 0.12

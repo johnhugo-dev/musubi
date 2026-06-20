@@ -65,6 +65,34 @@ export function initSplits(scope = document) {
   })
 }
 
+/* word/character scramble: text breaks into glyphs and resolves as it enters view */
+const SCRAMBLE_GLYPHS = '01<>/\\[]{}=+*#%結繋紡縁01<>#'
+export function initScramble(scope = document) {
+  scope.querySelectorAll('[data-scramble]').forEach((el) => {
+    const finalText = el.dataset.text || el.textContent
+    el.dataset.text = finalText
+    if (reduced) { el.textContent = finalText; return }
+    const chars = [...finalText]
+    const obj = { p: 0 }
+    el.textContent = chars.map((c) => (c === ' ' ? ' ' : SCRAMBLE_GLYPHS[0])).join('')
+    const render = () => {
+      const reveal = obj.p * chars.length
+      el.textContent = chars.map((c, i) => {
+        if (c === ' ') return ' '
+        if (i < reveal) return c
+        return SCRAMBLE_GLYPHS[Math.floor(i * 5 + obj.p * 120 + reveal) % SCRAMBLE_GLYPHS.length]
+      }).join('')
+    }
+    ScrollTrigger.create({
+      trigger: el, start: 'top 84%', once: true,
+      onEnter: () => gsap.to(obj, {
+        p: 1, duration: 0.7 + chars.length * 0.014, ease: 'power1.inOut',
+        onUpdate: render, onComplete: () => { el.textContent = finalText },
+      }),
+    })
+  })
+}
+
 export function initReveals(scope = document) {
   if (reduced) return
   scope.querySelectorAll('[data-reveal]').forEach((el) => {
@@ -76,6 +104,81 @@ export function initReveals(scope = document) {
       delay: parseFloat(el.dataset.delay || 0),
       ease: 'power3.out',
       scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+    })
+  })
+}
+
+/* scroll-scrubbed life for imagery, a slow zoom-out as each photo travels
+   through the viewport. Applies to every brand-treated image, every page. */
+export function initImageMotion(scope = document) {
+  if (reduced) return
+  scope.querySelectorAll('.media img').forEach((img) => {
+    const frame = img.closest('.media')
+    gsap.fromTo(img, { scale: 1.2 }, {
+      scale: 1, ease: 'none', transformOrigin: '50% 50%',
+      scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true },
+    })
+  })
+}
+
+/* clip-path wipe-reveal for any [data-clip] element as it enters */
+export function initClipReveal(scope = document) {
+  if (reduced) return
+  scope.querySelectorAll('[data-clip]').forEach((el) => {
+    gsap.fromTo(el, { clipPath: 'inset(0 0 100% 0)' }, {
+      clipPath: 'inset(0 0 0% 0)', duration: 1.1, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+    })
+  })
+}
+
+/* Technology: the Loop comes alive — nodes + steps light up in sequence as you
+   scroll through the cycle (perceive → plan → act → verify → learn). */
+export function initLoopScene() {
+  const loop = document.querySelector('.loop')
+  if (!loop) return
+  const nodes = [...loop.querySelectorAll('.loop-nodes circle')]
+  const labels = [...loop.querySelectorAll('.loop-label')]
+  const steps = [...loop.querySelectorAll('.loop-steps li')]
+  const n = Math.max(nodes.length, steps.length, labels.length)
+  if (!n) return
+  const setActive = (i) => {
+    nodes.forEach((el, k) => el.classList.toggle('on', k === i))
+    labels.forEach((el, k) => el.classList.toggle('on', k === i))
+    steps.forEach((el, k) => el.classList.toggle('on', k === i))
+  }
+  setActive(0)
+  // a luminous "task" orbits the loop as you scroll (cx 210, cy 210, r 160 in the SVG)
+  const head = loop.querySelector('.lc-head')
+  const trail = [...loop.querySelectorAll('.lc-trail')]
+  const place = (el, ang) => { el.setAttribute('cx', (210 + 160 * Math.cos(ang)).toFixed(1)); el.setAttribute('cy', (210 + 160 * Math.sin(ang)).toFixed(1)) }
+  const orbit = (p) => {
+    const a = (-Math.PI / 2) + p * Math.PI * 2
+    if (head) place(head, a)
+    trail.forEach((el, k) => { place(el, a - (k + 1) * 0.13); el.style.opacity = String(Math.max(0, 0.55 - k * 0.08)) })
+  }
+  orbit(0)
+  if (reduced) { nodes.forEach((e) => e.classList.add('on')); steps.forEach((e) => e.classList.add('on')); labels.forEach((e) => e.classList.add('on')); return }
+  ScrollTrigger.create({
+    trigger: loop, start: 'top 65%', end: 'bottom 70%', scrub: 0.5,
+    onUpdate: (self) => { setActive(Math.min(n - 1, Math.floor(self.progress * n))); orbit(self.progress) },
+  })
+}
+
+/* "line-up" — a row of items starts staggered/tilted/scaled and clicks into a clean
+   aligned row as you scroll through it (scroll-scrubbed). Add data-lineup to the row. */
+export function initLineup(scope = document) {
+  if (reduced) return
+  scope.querySelectorAll('[data-lineup]').forEach((row) => {
+    const items = [...row.children]
+    items.forEach((el, i) => {
+      const dir = i % 2 ? 1 : -1
+      gsap.fromTo(el,
+        { yPercent: 60, x: 70 * dir, rotate: 6 * dir, scale: 0.8, autoAlpha: 0 },
+        {
+          yPercent: 0, x: 0, rotate: 0, scale: 1, autoAlpha: 1, ease: 'power3.out',
+          scrollTrigger: { trigger: row, start: 'top 92%', end: 'top 48%', scrub: 0.7 },
+        })
     })
   })
 }
@@ -92,7 +195,7 @@ export function initScrollProgress(scope = document) {
   })
 }
 
-/* magnetic hover — elements drift toward the cursor (fine pointers only) */
+/* magnetic hover, elements drift toward the cursor (fine pointers only) */
 export function initMagnetic(scope = document) {
   if (reduced || !matchMedia('(pointer: fine)').matches) return
   scope.querySelectorAll('[data-magnetic], .btn-lg').forEach((el) => {
@@ -176,6 +279,7 @@ export function initDraw(scope = document) {
 
 export function initAll() {
   initSplits()
+  initScramble()
   initReveals()
   initParallax()
   initCounters()
@@ -183,4 +287,8 @@ export function initAll() {
   initDraw()
   initScrollProgress()
   initMagnetic()
+  initImageMotion()
+  initClipReveal()
+  initLoopScene()
+  initLineup()
 }

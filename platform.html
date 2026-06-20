@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Platform — Musubi</title>
+  <title>Platform, Musubi</title>
   <meta name="description" content="Everything a Musubi agent ships with: it understands your operation, executes in your systems, escalates to humans mid-task, and proves every action it took." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600,700&f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>html{background:#07080d}</style>
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body data-page="platform">
+  <div class="agent-rail" aria-hidden="true">
+    <canvas id="botCanvas" class="bot-canvas"></canvas>
+  </div>
   <main>
     <section class="page-hero">
       <p class="eyebrow" data-reveal>Platform</p>
@@ -31,7 +34,7 @@
         <span class="sec-num">01</span>
         <p class="eyebrow">Understand</p>
         <h2 data-split>It learns the job before it starts the job.</h2>
-        <p>Agents ingest your SOPs, policies, help content and historical decisions — then
+        <p>Agents ingest your SOPs, policies, help content and historical decisions, then
         train against real cases until they answer the way your best person would.
         Hugo’s operators review the playbook line by line before anything goes live.</p>
         <ul class="cap-list">
@@ -40,13 +43,13 @@
           <li>Simulated runs scored by human reviewers pre-launch</li>
         </ul>
       </div>
-      <figure class="console vignette" data-reveal>
+      <figure class="console vignette" data-reveal data-clip>
         <div class="console-bar"><span class="console-dot ok"></span><span class="console-title">training · refund_policy.v4</span><span class="console-badge">Playbook approved</span></div>
         <div class="console-body console-rows">
           <div class="row vstep"><span class="row-ok">✓</span><span>847 historical cases ingested</span><span class="row-meta">Zendesk</span></div>
-          <div class="row vstep"><span class="row-ok">✓</span><span>Policy 4.2 — refund thresholds learned</span><span class="row-meta">Docs</span></div>
+          <div class="row vstep"><span class="row-ok">✓</span><span>Policy 4.2, refund thresholds learned</span><span class="row-meta">Docs</span></div>
           <div class="row vstep"><span class="row-ok">✓</span><span>120 simulated conversations · 96% match to expert</span><span class="row-meta">Eval</span></div>
-          <div class="row vstep"><span class="row-ok">✓</span><span>Reviewed &amp; signed off — A. Okafor, Ops Lead</span><span class="row-meta">Hugo</span></div>
+          <div class="row vstep"><span class="row-ok">✓</span><span>Reviewed &amp; signed off, A. Okafor, Ops Lead</span><span class="row-meta">Hugo</span></div>
         </div>
       </figure>
     </section>
@@ -56,7 +59,7 @@
       <div class="cap-text" data-reveal>
         <span class="sec-num">02</span>
         <p class="eyebrow">Execute</p>
-        <h2 data-split>It acts in your systems — with your permissions.</h2>
+        <h2 data-split>It acts in your systems, with your permissions.</h2>
         <p>Resolving means doing: issuing the refund in Stripe, updating the record in
         Salesforce, closing the loop in Zendesk. Every agent runs on scoped, revocable
         permissions, so it can do exactly what you’ve allowed and nothing more.</p>
@@ -66,7 +69,7 @@
           <li>Spending and risk limits enforced at the tool layer</li>
         </ul>
       </div>
-      <figure class="console vignette" data-reveal>
+      <figure class="console vignette" data-reveal data-clip>
         <div class="console-bar"><span class="console-dot ok"></span><span class="console-title">action log · agent/cx-04</span><span class="console-badge">Scoped</span></div>
         <div class="console-body console-rows">
           <div class="row vstep"><span class="row-ok">✓</span><span>stripe.refund · $84.00 · within limit ($200)</span><span class="row-meta">02:14:09</span></div>
@@ -84,7 +87,7 @@
         <p class="eyebrow">Escalate</p>
         <h2 data-split>It hands off like a colleague, not a dead end.</h2>
         <p>When a task needs judgment, it moves mid-thread to a trained Hugo expert with
-        the full context attached — what was tried, what was found, what’s left. No
+        the full context attached, what was tried, what was found, what’s left. No
         “please repeat your issue.” No customer ever feels the seam.</p>
         <ul class="cap-list">
           <li>Mid-task handoff with complete working context</li>
@@ -92,12 +95,12 @@
           <li>Every escalation becomes training data for the playbook</li>
         </ul>
       </div>
-      <figure class="console vignette" data-reveal>
+      <figure class="console vignette" data-reveal data-clip>
         <div class="console-bar"><span class="console-dot warn"></span><span class="console-title">handoff · case #9921</span><span class="console-badge">→ Specialist</span></div>
         <div class="console-body">
-          <div class="msg msg-agent"><span class="msg-who">Musubi agent</span><p>Chargeback dispute with conflicting evidence — outside my mandate. Packaging context and routing to fraud review.</p></div>
+          <div class="msg msg-agent"><span class="msg-who">Musubi agent</span><p>Chargeback dispute with conflicting evidence, outside my mandate. Packaging context and routing to fraud review.</p></div>
           <div class="chip-row"><span class="chip">Timeline attached</span><span class="chip">3 documents</span><span class="chip">Customer notified</span></div>
-          <div class="msg msg-user"><span class="msg-who" style="color:var(--gold)">M. Adeyemi · Hugo fraud specialist</span><p>Picked up. Customer’s evidence checks out — approving the reversal and noting the pattern for the playbook.</p></div>
+          <div class="msg msg-user"><span class="msg-who" style="color:var(--gold)">M. Adeyemi · Hugo fraud specialist</span><p>Picked up. Customer’s evidence checks out, approving the reversal and noting the pattern for the playbook.</p></div>
         </div>
       </figure>
     </section>
@@ -118,7 +121,7 @@
           <li>Operational insight fed back to your product team</li>
         </ul>
       </div>
-      <figure class="console vignette" data-reveal>
+      <figure class="console vignette" data-reveal data-clip>
         <div class="console-bar"><span class="console-dot ok"></span><span class="console-title">weekly review · wk 24</span><span class="console-badge">Shared</span></div>
         <div class="console-body">
           <div class="meter"><span class="meter-label">Autonomous</span><span class="meter-bar"><i style="width:72%"></i></span><span class="meter-val">72%</span></div>
@@ -129,11 +132,12 @@
       </figure>
     </section>
 
-    <!-- ============ INTEGRATIONS ============ -->
-    <section class="strip" id="integrations" aria-label="Systems Musubi connects to">
-      <p class="strip-label">Runs inside the stack you already have</p>
+    <!-- ============ CUSTOMERS ============ -->
+    <section class="strip" id="integrations" aria-label="Teams that work with Musubi">
+      <p class="strip-label">Teams shipping with Musubi</p>
       <div class="marquee" aria-hidden="true">
-        <div class="marquee-track" data-logo-marquee></div>
+        <!-- PLACEHOLDER customer logos — replace public/logos/cust-*.svg with your real, cleared customer logos -->
+        <div class="marquee-track" data-logo-marquee="customers"></div>
       </div>
     </section>
   </main>

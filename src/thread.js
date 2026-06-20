@@ -1,4 +1,4 @@
-/* The thread — Musubi's signature.
+/* The thread, Musubi's signature.
    Several loose strands converge, knot, and continue as one.
    Mouse-reactive on fine pointers; static frame under reduced motion. */
 
@@ -86,7 +86,7 @@ export function createThread(canvas, opts = {}) {
       }
     }
 
-    // the knot — a quiet bright point where strands meet
+    // the knot, a quiet bright point where strands meet
     const kx = S.knot * w
     const ky = strandY(Math.floor(S.strands / 2), S.knot, tt)
     const kg = ctx.createRadialGradient(kx, ky, 0, kx, ky, 26)

@@ -1,7 +1,7 @@
 /* Shared chrome v3: fin.ai-style mega-menu nav, closing CTA, sitemap footer.
    One source of truth for every page. */
 
-/* line icons (24px, currentColor) — one visual per destination */
+/* line icons (24px, currentColor), one visual per destination */
 const I = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`
 const ICON = {
   overview: I('<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5"/>'),
@@ -27,14 +27,14 @@ const ICON = {
 /* destination → rich-card content, keyed by filename. One source of truth for the
    "go deeper / explore next" cards that appear on several pages. */
 const OP_INFO = {
-  'customer-operations.html': { icon: ICON.cx, title: 'Customer Operations', desc: 'Tickets resolved end to end — chat, email, voice and social.', stat: 'Under 1 min median' },
-  'back-office.html': { icon: ICON.backoffice, title: 'Back Office', desc: 'Invoices, orders and records — cleared overnight.', stat: '97% autonomous' },
+  'customer-operations.html': { icon: ICON.cx, title: 'Customer Operations', desc: 'Tickets resolved end to end, chat, email, voice and social.', stat: 'Under 1 min median' },
+  'back-office.html': { icon: ICON.backoffice, title: 'Back Office', desc: 'Invoices, orders and records, cleared overnight.', stat: '97% autonomous' },
   'data-operations.html': { icon: ICON.data, title: 'Data Operations', desc: 'Annotation, enrichment and QA at production accuracy.', stat: '99.2% QA pass' },
   'trust-safety.html': { icon: ICON.trust, title: 'Trust & Safety', desc: 'Volume triaged by agents; judgment escalated to humans.', stat: '24/7 coverage' },
   'security.html': { icon: ICON.lock, title: 'Security & Control', desc: 'Autonomy your risk team can sign off on.', stat: 'ISO 27001 · SOC 2' },
-  'platform.html': { icon: ICON.overview, title: 'Platform', desc: 'Understand, execute, escalate, prove — in your stack.', stat: '4 core capabilities' },
+  'platform.html': { icon: ICON.overview, title: 'Platform', desc: 'Understand, execute, escalate, prove, in your stack.', stat: '4 core capabilities' },
   'results.html': { icon: ICON.customers, title: 'Results', desc: 'Anonymized production deployments, real numbers.', stat: 'Proof, not promises' },
-  'technology.html': { icon: ICON.loop, title: 'Technology', desc: 'Perceive, plan, act, verify, learn — with guardrails.', stat: 'The Musubi Loop' },
+  'technology.html': { icon: ICON.loop, title: 'Technology', desc: 'Perceive, plan, act, verify, learn, with guardrails.', stat: 'The Musubi Loop' },
   'insights.html': { icon: ICON.insights, title: 'Insights', desc: 'Field notes on running an agentic workforce.', stat: 'From the field' },
   'about.html': { icon: ICON.knot, title: 'About Musubi', desc: 'Why a BPO built an AI workforce.', stat: 'The operator’s case' },
 }
@@ -48,11 +48,46 @@ const LOGOS = [
   ['jira', 'Jira'], ['linear', 'Linear'], ['zapier', 'Zapier'],
 ]
 
-/* Fill any [data-logo-marquee] track with the logo set, doubled for a seamless loop. */
+/* page (data-page) → treated hero backdrop image */
+const PAGE_HERO = {
+  platform: 'build', technology: 'page', security: 'security',
+  results: 'team', pricing: 'pricing', insights: 'insights', about: 'team',
+  'solutions-cx': 'connect', 'solutions-backoffice': 'transform',
+  'solutions-data': 'build', 'solutions-ts': 'trust',
+}
+/* pages whose hero backdrop is a video (filename in /media, .mp4); the PAGE_HERO image is the poster */
+const PAGE_VIDEO = { technology: 'clip-1-thread' }
+function renderPageHero(page) {
+  const hero = document.querySelector('.page-hero')
+  const img = PAGE_HERO[page]
+  if (!hero || !img) return
+  hero.classList.add('has-media')
+  const bg = document.createElement('div')
+  bg.className = 'page-hero-bg media'
+  bg.setAttribute('aria-hidden', 'true')
+  const vid = PAGE_VIDEO[page]
+  bg.innerHTML = vid
+    ? `<video autoplay muted loop playsinline preload="metadata" poster="/media/${img}.jpg"><source src="/media/${vid}.mp4" type="video/mp4" /></video>`
+    : `<img src="/media/${img}.jpg" alt="" />`
+  hero.prepend(bg)
+}
+
+/* PLACEHOLDER customer logos — swap public/logos/cust-*.svg for your real, cleared customers. */
+const CUSTOMERS = [
+  ['cust-airbnb', 'Airbnb'], ['cust-spotify', 'Spotify'], ['cust-netflix', 'Netflix'], ['cust-uber', 'Uber'],
+  ['cust-coinbase', 'Coinbase'], ['cust-doordash', 'DoorDash'], ['cust-duolingo', 'Duolingo'], ['cust-figma', 'Figma'],
+  ['cust-instacart', 'Instacart'], ['cust-monzo', 'Monzo'], ['cust-asana', 'Asana'],
+]
+
+/* Fill any [data-logo-marquee] track with a logo set, doubled for a seamless loop.
+   data-logo-marquee="customers" uses the customer set; otherwise the integration set. */
 function renderLogoMarquees() {
-  const setA = LOGOS.map(([f, a]) => `<span class="logo"><img src="/logos/${f}.svg" alt="${a}" /></span>`).join('')
-  const setB = LOGOS.map(([f]) => `<span class="logo"><img src="/logos/${f}.svg" alt="" /></span>`).join('')
-  document.querySelectorAll('[data-logo-marquee]').forEach((track) => { track.innerHTML = setA + setB })
+  const make = (list) =>
+    list.map(([f, a]) => `<span class="logo"><img src="/logos/${f}.svg" alt="${a}" /></span>`).join('') +
+    list.map(([f]) => `<span class="logo"><img src="/logos/${f}.svg" alt="" /></span>`).join('')
+  document.querySelectorAll('[data-logo-marquee]').forEach((track) => {
+    track.innerHTML = make(track.dataset.logoMarquee === 'customers' ? CUSTOMERS : LOGOS)
+  })
 }
 
 /* Upgrade every legacy ".next-link" into a rich icon + description + metric card. */
@@ -167,13 +202,8 @@ export function mountLayout(page) {
   nav.innerHTML = `
     <div class="nav-inner">
       <a class="brand" href="./index.html" aria-label="Musubi home">
-        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <path d="M10 42 C 22 16, 30 18, 32 32 C 34 46, 42 46, 54 20" stroke="var(--thread)" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="10" cy="42" r="4.5" fill="var(--washi)"/>
-          <circle cx="54" cy="20" r="4.5" fill="var(--washi)"/>
-        </svg>
+        <span class="brand-mark" aria-hidden="true">結び</span>
         <span class="brand-word">Musubi</span>
-        <span class="brand-by">by Hugo</span>
       </a>
       <nav class="nav-links" aria-label="Primary">${desktopItems}</nav>
       <div class="nav-cta">
@@ -187,7 +217,7 @@ export function mountLayout(page) {
     </div>`
   document.body.prepend(nav)
 
-  /* scroll-progress thread — fills red as the page scrolls */
+  /* scroll-progress thread, fills red as the page scrolls */
   const progress = document.createElement('div')
   progress.className = 'scroll-thread'
   progress.innerHTML = '<span></span>'
@@ -204,8 +234,8 @@ export function mountLayout(page) {
     <canvas class="cta-canvas" data-thread-small aria-hidden="true"></canvas>
     <div class="cta-inner">
       <h2 data-split>Start the thread.</h2>
-      <p data-reveal>Tell us where work piles up. We’ll put an agent on it — running against your
-      real systems, supervised by our experts — usually within two weeks.</p>
+      <p data-reveal>Tell us where work piles up. We’ll put an agent on it, running against your
+      real systems, supervised by our experts, usually within two weeks.</p>
       <form class="cta-form" data-reveal action="#" method="post" onsubmit="return false">
         <input type="email" name="email" placeholder="you@company.com" aria-label="Work email" required />
         <button class="btn btn-solid btn-lg" type="submit">Get started</button>
@@ -218,8 +248,7 @@ export function mountLayout(page) {
     <div class="footer-inner">
       <div class="footer-brand">
         <span class="brand-word">Musubi</span>
-        <span class="brand-by">by Hugo</span>
-        <p class="footer-tag">結び — the force that ties people together.</p>
+        <p class="footer-tag">結び, the force that ties people together.</p>
       </div>
       <nav class="footer-cols" aria-label="Footer">
         <div>
@@ -262,7 +291,15 @@ export function mountLayout(page) {
   while (tail.firstChild) document.body.appendChild(tail.firstChild)
 
   /* ----- behaviour ----- */
-  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24)
+  let lastY = window.scrollY
+  const onScroll = () => {
+    const y = window.scrollY
+    nav.classList.toggle('scrolled', y > 24)
+    // hide when scrolling down, reveal when scrolling up
+    if (y > 140 && y > lastY + 4) nav.classList.add('nav-hidden')
+    else if (y < lastY - 4 || y < 140) nav.classList.remove('nav-hidden')
+    lastY = y
+  }
   window.addEventListener('scroll', onScroll, { passive: true })
   onScroll()
 
@@ -297,4 +334,5 @@ export function mountLayout(page) {
 
   enhanceNextLinks()
   renderLogoMarquees()
+  renderPageHero(page)
 }

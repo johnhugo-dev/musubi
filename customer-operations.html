@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Customer Operations — Musubi</title>
-  <meta name="description" content="Musubi agents resolve customer conversations end to end — refunds issued, records updated, loops closed — with Hugo experts on the cases that deserve humans." />
+  <title>Customer Operations, Musubi</title>
+  <meta name="description" content="Musubi agents resolve customer conversations end to end, refunds issued, records updated, loops closed, with Hugo experts on the cases that deserve humans." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600,700&f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>html{background:#07080d}</style>
   <link rel="stylesheet" href="/src/style.css" />
 </head>
@@ -21,7 +21,7 @@
       <p class="page-sub" data-reveal data-delay="0.15">
         Answering is easy; resolving means the refund actually lands, the record is
         updated, and the customer doesn’t write back. Musubi agents finish the job on
-        chat, email, voice and social — in the languages your customers speak.
+        chat, email, voice and social, in the languages your customers speak.
       </p>
     </section>
 
@@ -34,12 +34,68 @@
       </div>
     </section>
 
+    <section class="scene">
+      <div class="scene-pin">
+        <div class="scene-head">
+          <span class="sec-num">01</span>
+          <div>
+            <p class="eyebrow">How it resolves</p>
+            <h2 data-split>One ticket, end to end.</h2>
+          </div>
+        </div>
+        <div class="scene-grid">
+          <div class="scene-progress" aria-hidden="true"><span></span></div>
+          <div class="scene-left">
+            <button class="scene-step" type="button">
+              <span class="step-tag">01 · Understand</span>
+              <h3>The customer reaches out.</h3>
+              <p>The agent reads the whole history, the order, the policy, before it says a word.</p>
+            </button>
+            <button class="scene-step" type="button">
+              <span class="step-tag">02 · Execute</span>
+              <h3>The agent resolves it.</h3>
+              <p>It issues the refund in your billing system, updates the record, and confirms, in seconds.</p>
+            </button>
+            <button class="scene-step" type="button">
+              <span class="step-tag">03 · Prove</span>
+              <h3>A human stands behind it.</h3>
+              <p>Hugo QA samples the resolution, scores it, and the playbook gets sharper for next time.</p>
+            </button>
+          </div>
+          <div class="scene-right">
+            <figure class="scene-console console">
+              <div class="console-bar"><span class="console-dot ok"></span><span class="console-title">ticket #8412 · incoming</span><span class="console-badge">New</span></div>
+              <div class="console-body">
+                <div class="msg msg-user"><p>I was charged twice this morning, can you fix it?</p></div>
+                <div class="chip-row"><span class="chip">History loaded</span><span class="chip">Order #A-58219</span><span class="chip">Policy 4.2</span></div>
+              </div>
+            </figure>
+            <figure class="scene-console console">
+              <div class="console-bar"><span class="console-dot ok"></span><span class="console-title">agent/cx-04 · acting</span><span class="console-badge">Resolved</span></div>
+              <div class="console-body">
+                <div class="msg msg-agent"><span class="msg-who">Musubi agent</span><p>Duplicate charge confirmed. Reversed, <b>$84.00</b> back in 2–3 business days. Confirmation sent.</p></div>
+                <div class="chip-row"><span class="chip chip-ok">Refund issued · $84.00</span><span class="chip">Stripe · ch_3PaK…</span></div>
+              </div>
+            </figure>
+            <figure class="scene-console console">
+              <div class="console-bar"><span class="console-dot ok"></span><span class="console-title">QA · weekly sample</span><span class="console-badge">Scored 5/5</span></div>
+              <div class="console-body console-rows">
+                <div class="row"><span class="row-ok">✓</span><span>Resolution accurate, policy applied correctly</span><span class="row-meta">Hugo QA</span></div>
+                <div class="row"><span class="row-ok">✓</span><span>Tone on-brand, customer satisfied</span><span class="row-meta">CSAT 5.0</span></div>
+                <div class="row"><span class="row-ok">✓</span><span>Edge case folded into the playbook</span><span class="row-meta">+0.3% auto</span></div>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="cap">
       <div class="cap-text" data-reveal>
         <p class="eyebrow">What agents own</p>
         <h2 data-split>The work your queue is made of.</h2>
         <p>Trained on your policies and connected to your order, billing and account
-        systems, agents take the volume that buries teams — and close it properly.</p>
+        systems, agents take the volume that buries teams, and close it properly.</p>
         <ul class="cap-list">
           <li>Billing issues: duplicate charges, refunds, plan changes</li>
           <li>Order operations: where-is-my-order, returns, exchanges, address fixes</li>
@@ -48,11 +104,11 @@
           <li>Proactive follow-ups so customers never have to ask twice</li>
         </ul>
       </div>
-      <figure class="console vignette" data-reveal>
+      <figure class="console vignette" data-reveal data-clip>
         <div class="console-bar"><span class="console-dot ok"></span><span class="console-title">agent/cx-04 · ticket #8412</span><span class="console-badge">Resolved</span></div>
         <div class="console-body">
-          <div class="msg msg-user"><p>I was charged twice this morning — can you fix it?</p></div>
-          <div class="msg msg-agent"><span class="msg-who">Musubi agent</span><p>Duplicate charge confirmed on <b>#A-58219</b>. Reversed — <b>$84.00</b> back in 2–3 business days. Confirmation sent.</p></div>
+          <div class="msg msg-user"><p>I was charged twice this morning, can you fix it?</p></div>
+          <div class="msg msg-agent"><span class="msg-who">Musubi agent</span><p>Duplicate charge confirmed on <b>#A-58219</b>. Reversed, <b>$84.00</b> back in 2–3 business days. Confirmation sent.</p></div>
           <div class="chip-row"><span class="chip chip-ok">Refund issued · $84.00</span><span class="chip">Stripe</span><span class="chip">Policy 4.2</span></div>
         </div>
       </figure>
@@ -66,15 +122,16 @@
           <h2 data-split>The cases that deserve people get people.</h2>
         </div>
       </div>
-      <div class="rails">
-        <article class="rail" data-reveal><h3>Disputes &amp; exceptions</h3><p>Chargebacks, policy conflicts and angry edge cases route mid-thread to trained Hugo specialists — with the full context attached.</p></article>
-        <article class="rail" data-reveal data-delay="0.08"><h3>VIPs &amp; sensitive moments</h3><p>You define who and what always gets a human. The agent enforces it without being asked twice.</p></article>
-        <article class="rail" data-reveal data-delay="0.16"><h3>Weekly quality reviews</h3><p>Hugo QA samples resolved conversations, scores them, and tightens the playbook — so the autonomous rate climbs safely.</p></article>
+      <div class="rails" data-lineup>
+        <article class="rail"><h3>Disputes &amp; exceptions</h3><p>Chargebacks, policy conflicts and angry edge cases route mid-thread to trained Hugo specialists, with the full context attached.</p></article>
+        <article class="rail"><h3>VIPs &amp; sensitive moments</h3><p>You define who and what always gets a human. The agent enforces it without being asked twice.</p></article>
+        <article class="rail"><h3>Weekly quality reviews</h3><p>Hugo QA samples resolved conversations, scores them, and tightens the playbook, so the autonomous rate climbs safely.</p></article>
       </div>
     </section>
 
     <section class="section sol-case">
-      <article class="case" data-reveal>
+      <article class="case">
+        <div class="case-photo media"><img src="/media/case-app.jpg" alt="" loading="lazy" /></div>
         <span class="case-tag">Field study · Fintech · Series C · 2.1M customers</span>
         <p class="case-metric"><span data-count="72">0</span><span class="unit">%</span></p>
         <p class="case-metric-label">of support tasks completed end-to-end by agents within six months</p>

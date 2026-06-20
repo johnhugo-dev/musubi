@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Musubi — Agentic AI, operated by Hugo</title>
-  <meta name="description" content="Musubi is Hugo's agentic AI platform. Autonomous agents take on real operational work — supervised, guaranteed, and improved by the people who have run operations for a decade." />
+  <title>Musubi, Agentic AI, operated by Hugo</title>
+  <meta name="description" content="Musubi is Hugo's agentic AI platform. Autonomous agents take on real operational work, supervised, guaranteed, and improved by the people who have run operations for a decade." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600,700&f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>html{background:#07080d}</style>
   <link rel="stylesheet" href="/src/style.css" />
 </head>
@@ -41,34 +41,143 @@
   <main>
     <!-- ================= HERO ================= -->
     <section class="hero">
-      <canvas id="thread" class="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero-glyph" data-parallax data-speed="0.25" aria-hidden="true">結び</div>
+      <div class="hero-media" aria-hidden="true">
+        <canvas id="heroThread" class="hero-canvas"></canvas>
+        <canvas id="heroParticles" class="hero-canvas"></canvas>
+        <svg id="heroScene" class="hero-scene" viewBox="0 0 1200 620" fill="none" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="threadGrad" x1="470" y1="360" x2="730" y2="360" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#a8262e" /><stop offset="0.5" stop-color="#e14b4b" /><stop offset="1" stop-color="#f59678" />
+            </linearGradient>
+          </defs>
+          <!-- HUMAN -->
+          <g class="par par-human"><g class="fig fig-human" stroke="#f4f0e8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="320" cy="208" r="38" />
+            <path d="M320 246 L320 404" />
+            <path d="M320 296 L266 388" />
+            <path d="M320 296 L470 360" />
+            <circle cx="470" cy="360" r="8" fill="#f4f0e8" stroke="none" />
+            <path d="M320 404 L284 558" />
+            <path d="M320 404 L356 558" />
+          </g></g>
+          <!-- MACHINE -->
+          <g class="par par-machine"><g class="fig fig-machine" stroke="#f4f0e8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M880 150 L880 180" />
+            <circle cx="880" cy="140" r="9" fill="#e14b4b" stroke="none" />
+            <rect x="840" y="180" width="80" height="72" rx="12" />
+            <circle cx="862" cy="218" r="6" fill="#e14b4b" stroke="none" />
+            <circle cx="898" cy="218" r="6" fill="#e14b4b" stroke="none" />
+            <rect x="838" y="272" width="84" height="132" rx="10" />
+            <path d="M880 290 L936 388" />
+            <path d="M880 304 L812 330 L730 360" />
+            <rect x="720" y="350" width="20" height="20" rx="3" />
+            <path d="M862 404 L862 542" /><path d="M898 404 L898 542" />
+            <path d="M844 556 L884 556" /><path d="M880 556 L920 556" />
+          </g></g>
+          <!-- THREAD -->
+          <path id="thread-path" d="M470 360 Q600 436 730 360" stroke="url(#threadGrad)" stroke-width="5" stroke-linecap="round" />
+          <circle class="thread-pulse" r="5.5" fill="#fff6ee">
+            <animateMotion dur="2.6s" repeatCount="indefinite" calcMode="linear"><mpath href="#thread-path" /></animateMotion>
+          </circle>
+          <!-- invisible label-target markers -->
+          <circle id="t-human" cx="320" cy="138" r="1" fill="none" />
+          <circle id="t-machine" cx="880" cy="104" r="1" fill="none" />
+          <circle id="t-thread" cx="600" cy="500" r="1" fill="none" />
+        </svg>
+        <div class="hero-vignette"></div>
+      </div>
 
       <div class="hero-inner">
-        <p class="eyebrow" data-reveal>Agentic AI&ensp;·&ensp;Operated by Hugo</p>
-        <h1 class="hero-title" data-split>Agents do the work. Humans stand behind it.</h1>
+        <p class="eyebrow" data-reveal>Build&ensp;·&ensp;Connect&ensp;·&ensp;Transform</p>
+        <h1 class="hero-title" aria-label="The thread between human and machine.">
+          <span class="hw">The</span>
+          <span class="hw" data-label="thread">thread</span>
+          <span class="hw">between</span>
+          <span class="hw" data-label="human">human</span>
+          <span class="hw">and</span>
+          <span class="hw" data-label="machine">machine.</span>
+        </h1>
         <p class="hero-sub" data-reveal data-delay="0.15">
-          Musubi is Hugo’s agentic AI platform. Autonomous agents take on real operational
-          work — customer operations, back office, data, trust &amp; safety — supervised by
-          the experts who have run those operations for a decade. Not a copilot.
-          Not a pilot. A workforce.
+          Musubi is an AI workforce for your operations: agents that do the work end to end,
+          with real people on the moments that matter. We build the intelligence, carry every
+          customer conversation, and rebuild the back office underneath. Not a tool.
+          A force that moves your business forward.
         </p>
         <div class="hero-actions" data-reveal data-delay="0.3">
-          <a class="btn btn-solid btn-lg" href="./platform.html">Explore the platform</a>
-          <a class="btn btn-ghost btn-lg" href="#cta">Talk to a human</a>
+          <a class="btn btn-solid btn-lg" href="#pillars">See what we do</a>
+          <a class="btn btn-ghost btn-lg" href="#cta">Start a conversation</a>
         </div>
       </div>
 
       <div class="hero-foot" data-reveal data-delay="0.45">
-        <span class="hero-foot-right">Backed by Hugo · 8 years of operations · 150+ brands served</span>
+        <span class="hero-scroll">Scroll</span>
+        <span class="hero-foot-right">Trusted by teams building the future&ensp;·&ensp;8 years&ensp;·&ensp;150+ brands</span>
       </div>
     </section>
 
-    <!-- ================= STACK STRIP ================= -->
-    <section class="strip" aria-label="Tools and platforms Musubi works inside">
-      <p class="strip-label">Agents work inside the stack you already run</p>
+    <!-- ================= CUSTOMER STRIP ================= -->
+    <section class="strip" aria-label="Teams that work with Musubi">
+      <p class="strip-label">Trusted by teams building what’s next</p>
       <div class="marquee" aria-hidden="true">
-        <div class="marquee-track" data-logo-marquee></div>
+        <!-- PLACEHOLDER customer logos — replace public/logos/cust-*.svg with your real, cleared customer logos -->
+        <div class="marquee-track" data-logo-marquee="customers"></div>
+      </div>
+    </section>
+
+    <!-- ================= PILLARS: BUILD · CONNECT · TRANSFORM ================= -->
+    <section class="section" id="pillars">
+      <div class="section-head" data-reveal>
+        <span class="sec-num">01</span>
+        <div>
+          <p class="eyebrow">What we do</p>
+          <h2 data-split>Three ways we move the work forward.</h2>
+          <p class="section-sub">Most companies don’t have an AI problem. They have a finishing
+          problem. We close the gap, building the intelligence, carrying the conversation, and
+          rebuilding the operation underneath. One thread, end to end.</p>
+        </div>
+      </div>
+      <div class="pillars" data-lineup>
+        <article class="pillar">
+          <div class="pillar-media media"><img src="/media/build.jpg" alt="" loading="lazy" /></div>
+          <span class="pillar-tag">Build</span>
+          <h3>We build the intelligence.</h3>
+          <p>The models and data behind tomorrow’s products, foundation models and fine-tuning,
+          synthetic datasets, annotation and enrichment for smart glasses, medical imaging,
+          robotics and autonomous systems.</p>
+          <ul class="pillar-list">
+            <li>Foundation models &amp; fine-tuning</li>
+            <li>Synthetic data generation</li>
+            <li>Annotation, enrichment &amp; QA</li>
+            <li>Robotics &amp; autonomous driving</li>
+          </ul>
+        </article>
+        <article class="pillar">
+          <div class="pillar-media media"><img src="/media/connect.jpg" alt="" loading="lazy" /></div>
+          <span class="pillar-tag">Connect</span>
+          <h3>We elevate every conversation.</h3>
+          <p>One integrated system for customer experience, an agent for the simple, a contextual
+          agent for the complex, a trained human for the moments that matter, routed automatically,
+          tuned for the lowest cost to serve.</p>
+          <ul class="pillar-list">
+            <li>Agentic AI, end to end</li>
+            <li>L1 → L2 → L3 smart routing</li>
+            <li>Chat, email, voice &amp; social</li>
+            <li>Optimised cost-to-serve</li>
+          </ul>
+        </article>
+        <article class="pillar">
+          <div class="pillar-media media"><img src="/media/transform.jpg" alt="" loading="lazy" /></div>
+          <span class="pillar-tag">Transform</span>
+          <h3>We transform how you operate.</h3>
+          <p>The back office, rebuilt on technology. Custom tooling, analytics and live dashboards
+          that turn invisible work into something you can see, measure and trust, at any scale.</p>
+          <ul class="pillar-list">
+            <li>Back-office automation</li>
+            <li>Custom internal tooling</li>
+            <li>Analytics &amp; reporting</li>
+            <li>Live operational dashboards</li>
+          </ul>
+        </article>
       </div>
     </section>
 
@@ -76,9 +185,9 @@
     <section class="scene" id="scene">
       <div class="scene-pin">
         <div class="scene-head">
-          <span class="sec-num">01</span>
+          <span class="sec-num">02</span>
           <div>
-            <p class="eyebrow">Agents at work</p>
+            <p class="eyebrow">Connect, in practice</p>
             <h2 data-split>One workforce. Four operations.</h2>
           </div>
         </div>
@@ -91,7 +200,7 @@
               <span class="step-tag">Customer operations</span>
               <h3>Resolves the ticket. Closes the loop.</h3>
               <p>Reads the history, applies your policy, issues the refund, confirms with the
-              customer — across every channel, in any language. Edge cases route to a human.</p>
+              customer, across every channel, in any language. Edge cases route to a human.</p>
               <div class="step-meta">
                 <span class="step-chips"><span>Chat</span><span>Email</span><span>Voice</span><span>Social</span></span>
                 <span class="step-stat"><b>under 1 min</b> median resolution</span>
@@ -101,7 +210,7 @@
               <span class="step-tag">Back office</span>
               <h3>Clears the queue overnight.</h3>
               <p>Invoices matched, orders reconciled, records updated, exceptions flagged for
-              review. The morning backlog stops existing — you wake up to a clean board.</p>
+              review. The morning backlog stops existing, you wake up to a clean board.</p>
               <div class="step-meta">
                 <span class="step-chips"><span>Invoicing</span><span>Reconciliation</span><span>Order ops</span><span>Records</span></span>
                 <span class="step-stat"><b>97%</b> cleared autonomously</span>
@@ -111,7 +220,7 @@
               <span class="step-tag">Data operations</span>
               <h3>Labels and QAs at production accuracy.</h3>
               <p>Annotation, enrichment and quality checks at scale, with human experts
-              sampling the output so accuracy holds as volume grows — not despite it.</p>
+              sampling the output so accuracy holds as volume grows, not despite it.</p>
               <div class="step-meta">
                 <span class="step-chips"><span>Annotation</span><span>Enrichment</span><span>QA</span><span>Validation</span></span>
                 <span class="step-stat"><b>99.2%</b> QA pass rate</span>
@@ -120,7 +229,7 @@
             <button class="scene-step" type="button">
               <span class="step-tag">Trust &amp; safety</span>
               <h3>Triages every flag. Escalates judgment.</h3>
-              <p>Policy-trained agents handle the volume; the calls that need a human get one —
+              <p>Policy-trained agents handle the volume; the calls that need a human get one, 
               a trained one, with full context and the right tooling, in minutes.</p>
               <div class="step-meta">
                 <span class="step-chips"><span>Moderation</span><span>Fraud</span><span>Appeals</span><span>Policy</span></span>
@@ -138,8 +247,8 @@
                 <span class="console-meta"><span class="console-time">14:32</span><span class="console-badge">Resolved</span></span>
               </div>
               <div class="console-body">
-                <div class="msg msg-user"><p>I was charged twice this morning — can you fix it?</p></div>
-                <div class="msg msg-agent"><span class="msg-who">Musubi agent</span><p>Duplicate charge confirmed on <b>#A-58219</b>. Reversed — <b>$84.00</b> back in 2–3 business days. Confirmation sent.</p></div>
+                <div class="msg msg-user"><p>I was charged twice this morning, can you fix it?</p></div>
+                <div class="msg msg-agent"><span class="msg-who">Musubi agent</span><p>Duplicate charge confirmed on <b>#A-58219</b>. Reversed, <b>$84.00</b> back in 2–3 business days. Confirmation sent.</p></div>
                 <div class="chip-row"><span class="chip chip-ok">Refund issued · $84.00</span><span class="chip"><img class="chip-logo" src="/logos/stripe.svg" alt="" />ch_3PaK…</span><span class="chip">Policy 4.2</span></div>
               </div>
               <div class="console-foot"><span><b>48s</b> handle time</span><span><b>1</b> human touch</span><span>CSAT <b>5.0</b></span></div>
@@ -200,26 +309,26 @@
     <!-- ================= SOLUTIONS LINKS ================= -->
     <section class="section" style="padding-top:64px;padding-bottom:64px">
       <p class="eyebrow" data-reveal>Go deeper on each operation</p>
-      <div class="op-grid">
-        <a class="op-card" href="./customer-operations.html" data-reveal>
+      <div class="op-grid" data-lineup>
+        <a class="op-card" href="./customer-operations.html">
           <span class="op-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-6.5A8 8 0 1 1 21 12Z"/></svg></span>
           <h3>Customer Operations</h3>
-          <p>Tickets resolved end to end — chat, email, voice and social, in any language.</p>
+          <p>Tickets resolved end to end, chat, email, voice and social, in any language.</p>
           <span class="op-foot"><span class="op-stat">Under 1 min median</span><i class="op-arrow">→</i></span>
         </a>
-        <a class="op-card" href="./back-office.html" data-reveal data-delay="0.08">
+        <a class="op-card" href="./back-office.html">
           <span class="op-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h5l2 3h4l2-3h5"/><path d="M5 6h14l2 6v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6l2-6Z"/></svg></span>
           <h3>Back Office</h3>
-          <p>Invoices matched, orders reconciled and records updated — overnight.</p>
+          <p>Invoices matched, orders reconciled and records updated, overnight.</p>
           <span class="op-foot"><span class="op-stat">97% autonomous</span><i class="op-arrow">→</i></span>
         </a>
-        <a class="op-card" href="./data-operations.html" data-reveal data-delay="0.16">
+        <a class="op-card" href="./data-operations.html">
           <span class="op-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
           <h3>Data Operations</h3>
           <p>Annotation, enrichment and QA at scale, sampled by human experts.</p>
           <span class="op-foot"><span class="op-stat">99.2% QA pass</span><i class="op-arrow">→</i></span>
         </a>
-        <a class="op-card" href="./trust-safety.html" data-reveal data-delay="0.24">
+        <a class="op-card" href="./trust-safety.html">
           <span class="op-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z"/></svg></span>
           <h3>Trust &amp; Safety</h3>
           <p>Volume triaged by agents; judgment escalated to trained specialists.</p>
@@ -250,43 +359,106 @@
       </div>
     </section>
 
+    <!-- ================= IMPACT / CASE STUDIES ================= -->
+    <section class="section" id="impact">
+      <div class="section-head" data-reveal>
+        <span class="sec-num">03</span>
+        <div>
+          <p class="eyebrow">Impact</p>
+          <h2 data-split>Real teams. Real outcomes.</h2>
+          <p class="section-sub">A snapshot of what happens when human judgment and machine
+          scale pull on the same thread. Figures are representative of typical deployments.</p>
+        </div>
+      </div>
+      <div class="impact-grid" data-lineup>
+        <article class="impact-card">
+          <div class="impact-media media"><img src="/media/case-app.jpg" alt="" loading="lazy" /></div>
+          <span class="impact-tag">Connect&ensp;·&ensp;Consumer app</span>
+          <h3>Tripling users. Flat support cost.</h3>
+          <p class="impact-block"><span class="impact-label">The problem</span>One of the fastest-growing
+          apps in the world was tripling its user base every quarter, and its support queue with it.</p>
+          <p class="impact-block"><span class="impact-label">What we did</span>We segmented every
+          conversation: an agent for the routine, a contextual agent for the complex, a trained
+          human for the rest, behind a self-learning router that sent each message to the cheapest
+          channel that could resolve it.</p>
+          <div class="impact-stats">
+            <span><b>72%</b> resolved autonomously</span>
+            <span><b>61%</b> lower cost-to-serve</span>
+            <span><b>4.8</b> CSAT, held through growth</span>
+          </div>
+        </article>
+        <article class="impact-card">
+          <div class="impact-media media"><img src="/media/case-ai.jpg" alt="" loading="lazy" /></div>
+          <span class="impact-tag">Build&ensp;·&ensp;Frontier AI</span>
+          <h3>The data behind tomorrow’s devices.</h3>
+          <p class="impact-block"><span class="impact-label">The problem</span>A frontier lab needed
+          production-grade training data for what people will wear and trust tomorrow, smart
+          glasses, medical imaging, autonomous vehicles.</p>
+          <p class="impact-block"><span class="impact-label">What we did</span>A globally distributed
+          expert workforce paired with our annotation pipeline, labelling, enrichment and
+          multi-pass QA, with human experts sampling output so accuracy held as volume scaled.</p>
+          <div class="impact-stats">
+            <span><b>6,000</b> items per batch</span>
+            <span><b>99.2%</b> QA pass rate</span>
+            <span><b>0</b> accuracy drift at scale</span>
+          </div>
+        </article>
+        <article class="impact-card">
+          <div class="impact-media media"><img src="/media/case-logistics.jpg" alt="" loading="lazy" /></div>
+          <span class="impact-tag">Transform&ensp;·&ensp;Logistics</span>
+          <h3>100,000 packages a day, in full view.</h3>
+          <p class="impact-block"><span class="impact-label">The problem</span>An operator moving
+          100,000+ packages a day was flying blind, exceptions surfaced hours late, and no one
+          could see the work as it happened.</p>
+          <p class="impact-block"><span class="impact-label">What we did</span>We rebuilt the back office
+          on live dashboards and analytics, with scorecards that drove the right behaviour and
+          automation that cleared the routine before a human ever saw it.</p>
+          <div class="impact-stats">
+            <span><b>100k+</b> packages / day</span>
+            <span><b>97%</b> cleared autonomously</span>
+            <span><b>Minutes</b>, not hours, to exception</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- ================= MANIFESTO (scroll-fill) ================= -->
     <section class="manifesto">
       <div class="manifesto-inner">
-        <p class="eyebrow" data-reveal>Why we built this</p>
-        <p class="manifesto-line" data-fill>Most companies don’t have an AI problem. They have a finishing problem. Copilots that draft. Pilots that stall. Demos that never touch production. Musubi closes the gap — agents that complete real work, and humans who guarantee it.</p>
+        <p class="eyebrow" data-reveal>What ties it together</p>
+        <p class="manifesto-line" data-fill>Every customer served, every record cleared, every model trained, it comes down to connection. Between people and machines. Between effort and outcome. Between where your business is and where it’s going. We are the thread that ties them together.</p>
       </div>
     </section>
 
     <!-- ================= EXPLORE ================= -->
     <section class="section">
       <div class="section-head" data-reveal>
-        <span class="sec-num">02</span>
+        <span class="sec-num">04</span>
         <div>
           <p class="eyebrow">Go deeper</p>
           <h2 data-split>See how the thread holds.</h2>
         </div>
       </div>
-      <div class="explore">
-        <a class="explore-card" href="./platform.html" data-reveal>
+      <div class="explore" data-lineup>
+        <a class="explore-card" href="./platform.html">
           <span class="explore-kicker">Platform</span>
           <h3>What agents can do in your stack</h3>
-          <p>Understand, execute, escalate, prove — the four capabilities every Musubi agent ships with.</p>
+          <p>Understand, execute, escalate, prove, the four capabilities every Musubi agent ships with.</p>
           <span class="explore-arrow">→</span>
         </a>
-        <a class="explore-card" href="./technology.html" data-reveal data-delay="0.1">
+        <a class="explore-card" href="./technology.html">
           <span class="explore-kicker">Technology</span>
           <h3>Inside the Musubi Loop</h3>
-          <p>How an agent perceives, plans, acts, verifies, and learns — and the guardrails around every step.</p>
+          <p>How an agent perceives, plans, acts, verifies, and learns, and the guardrails around every step.</p>
           <span class="explore-arrow">→</span>
         </a>
-        <a class="explore-card" href="./results.html" data-reveal data-delay="0.2">
+        <a class="explore-card" href="./results.html">
           <span class="explore-kicker">Results</span>
-          <h3>Names withheld, numbers real</h3>
+          <h3>What our customers ship</h3>
           <p>Anonymized production deployments across fintech, e-commerce, AI labs and gaming.</p>
           <span class="explore-arrow">→</span>
         </a>
-        <a class="explore-card" href="./pricing.html" data-reveal data-delay="0.3">
+        <a class="explore-card" href="./pricing.html">
           <span class="explore-kicker">Pricing</span>
           <h3>Pay for completed work</h3>
           <p>No seats, no platform tax. A task either gets done to standard, or it costs you nothing.</p>

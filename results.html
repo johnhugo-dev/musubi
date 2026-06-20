@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Results — Musubi</title>
-  <meta name="description" content="Anonymized production deployments of Musubi agents across fintech, e-commerce, AI labs and gaming. Names withheld, numbers real." />
+  <title>Results, Musubi</title>
+  <meta name="description" content="Live production deployments of Musubi agents across fintech, e-commerce, AI labs and gaming, measured the way each client measures it." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600,700&f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>html{background:#07080d}</style>
   <link rel="stylesheet" href="/src/style.css" />
 </head>
@@ -17,17 +17,28 @@
   <main>
     <section class="page-hero">
       <p class="eyebrow" data-reveal>Results</p>
-      <h1 data-split>Names withheld. Numbers real.</h1>
+      <h1 data-split>Outcomes our customers ship.</h1>
       <p class="page-sub" data-reveal data-delay="0.15">
-        Our clients’ operations are their edge, so we don’t trade their logos for
-        credibility. We publish the numbers instead — each study below is a live
-        production deployment, measured the way the client measures it.
+        From fast-scaling startups to the world’s largest AI labs, teams trust Musubi
+        with work that can’t go wrong. Every study below is a live production deployment,
+        measured the way the client measures it.
       </p>
     </section>
 
+    <section class="band">
+      <div class="band-inner">
+        <div class="band-item" data-reveal><p class="band-num"><span data-count="72">0</span><span class="unit">%</span></p><p class="band-label">tasks completed autonomously, end to end</p></div>
+        <div class="band-item" data-reveal data-delay="0.1"><p class="band-num"><span data-count="61">0</span><span class="unit">%</span></p><p class="band-label">lower cost per completed task</p></div>
+        <div class="band-item" data-reveal data-delay="0.2"><p class="band-num"><span data-count="99.2" data-dec="1">0</span><span class="unit">%</span></p><p class="band-label">QA pass rate on sampled output</p></div>
+        <div class="band-item" data-reveal data-delay="0.3"><p class="band-num"><span data-count="14">0</span><span class="unit">days</span></p><p class="band-label">to first agent in production</p></div>
+      </div>
+    </section>
+
     <section class="section" style="padding-top:20px">
-      <div class="cases cases-2col">
-        <article class="case" data-reveal>
+      <p class="eyebrow" data-reveal style="margin-bottom:28px">Selected deployments</p>
+      <div class="cases cases-2col" data-lineup>
+        <article class="case">
+          <div class="case-photo media"><img src="/media/case-app.jpg" alt="" loading="lazy" /></div>
           <span class="case-tag">Fintech · Series C · 2.1M customers</span>
           <p class="case-metric"><span data-count="72">0</span><span class="unit">%</span></p>
           <p class="case-metric-label">of support tasks completed end-to-end by agents</p>
@@ -43,12 +54,13 @@
           </dl>
         </article>
 
-        <article class="case" data-reveal data-delay="0.08">
+        <article class="case">
+          <div class="case-photo media"><img src="/media/transform.jpg" alt="" loading="lazy" /></div>
           <span class="case-tag">E-commerce · DTC · Peak season</span>
           <p class="case-metric"><span data-count="61">0</span><span class="unit">%</span></p>
           <p class="case-metric-label">lower cost per completed task</p>
           <p class="case-body">
-            Order operations — WISMO, returns, exchanges, address fixes — automated
+            Order operations, WISMO, returns, exchanges, address fixes, automated
             against live Shopify and NetSuite data. A 3.4× holiday surge was absorbed
             with zero seasonal hires and the backlog cleared in nine days.
           </p>
@@ -59,7 +71,8 @@
           </dl>
         </article>
 
-        <article class="case" data-reveal data-delay="0.16">
+        <article class="case">
+          <div class="case-photo media"><img src="/media/case-ai.jpg" alt="" loading="lazy" /></div>
           <span class="case-tag">AI Lab · Data operations</span>
           <p class="case-metric"><span data-count="99.2" data-dec="1">0</span><span class="unit">%</span></p>
           <p class="case-metric-label">QA pass rate at 6× previous throughput</p>
@@ -75,7 +88,8 @@
           </dl>
         </article>
 
-        <article class="case" data-reveal data-delay="0.24">
+        <article class="case">
+          <div class="case-photo media"><img src="/media/trust.jpg" alt="" loading="lazy" /></div>
           <span class="case-tag">Gaming · Global · Trust &amp; safety</span>
           <p class="case-metric"><span data-count="11">0</span><span class="unit">langs</span></p>
           <p class="case-metric-label">covered overnight by one policy-trained agent</p>
@@ -104,7 +118,8 @@
         <div class="chart-labels"><span>Week 1 · 31%</span><span>Month 6 · 72%</span></div>
       </figure>
 
-        Methodology — figures are per-deployment, measured in the client’s own systems,
+      <p class="page-sub" data-reveal style="margin-top:36px;font-size:0.84rem;color:var(--faint)">
+        Methodology, figures are per-deployment, measured in the client’s own systems,
         and reported as the client reports them internally. References available under
         NDA during evaluation.
       </p>

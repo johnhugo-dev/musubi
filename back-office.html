@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Back Office — Musubi</title>
+  <title>Back Office, Musubi</title>
   <meta name="description" content="Musubi agents clear back-office queues overnight: invoices matched, orders reconciled, records updated, exceptions flagged for human review." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600,700&f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>html{background:#07080d}</style>
   <link rel="stylesheet" href="/src/style.css" />
 </head>
@@ -19,7 +19,7 @@
       <span class="sol-hero-tag" data-reveal>Solutions · Back Office</span>
       <h1 data-split>The morning backlog stops existing.</h1>
       <p class="page-sub" data-reveal data-delay="0.15">
-        Invoice matching, order reconciliation, record hygiene, exception handling — the
+        Invoice matching, order reconciliation, record hygiene, exception handling, the
         unglamorous work that quietly decides your margins. Agents run it continuously,
         and route only the genuine judgment calls to people.
       </p>
@@ -45,10 +45,10 @@
           <li>Order management: corrections, cancellations, address and SKU fixes</li>
           <li>Catalog and record maintenance across systems</li>
           <li>Vendor and customer data hygiene, deduplication</li>
-          <li>Exception detection — mismatches flagged, packaged, and routed</li>
+          <li>Exception detection, mismatches flagged, packaged, and routed</li>
         </ul>
       </div>
-      <figure class="console vignette" data-reveal>
+      <figure class="console vignette" data-reveal data-clip>
         <div class="console-bar"><span class="console-dot ok"></span><span class="console-title">agent/ops-11 · overnight run</span><span class="console-badge">214 / 220 cleared</span></div>
         <div class="console-body console-rows">
           <div class="row vstep"><span class="row-ok">✓</span><span>INV-30417 matched to PO-9981</span><span class="row-meta">NetSuite</span></div>
@@ -67,15 +67,16 @@
           <h2 data-split>Judgment stays human. So does accountability.</h2>
         </div>
       </div>
-      <div class="rails">
-        <article class="rail" data-reveal><h3>Exception review</h3><p>Mismatches and ambiguous records arrive pre-investigated: what was checked, what conflicted, what the agent recommends.</p></article>
-        <article class="rail" data-reveal data-delay="0.08"><h3>Approval gates</h3><p>Write-offs, large adjustments, anything above your thresholds — held until a person signs off.</p></article>
-        <article class="rail" data-reveal data-delay="0.16"><h3>Continuous audit</h3><p>Hugo QA samples completed work against your controls, so finance and audit get a record, not a shrug.</p></article>
+      <div class="rails" data-lineup>
+        <article class="rail"><h3>Exception review</h3><p>Mismatches and ambiguous records arrive pre-investigated: what was checked, what conflicted, what the agent recommends.</p></article>
+        <article class="rail"><h3>Approval gates</h3><p>Write-offs, large adjustments, anything above your thresholds, held until a person signs off.</p></article>
+        <article class="rail"><h3>Continuous audit</h3><p>Hugo QA samples completed work against your controls, so finance and audit get a record, not a shrug.</p></article>
       </div>
     </section>
 
     <section class="section sol-case">
-      <article class="case" data-reveal>
+      <article class="case">
+        <div class="case-photo media"><img src="/media/case-logistics.jpg" alt="" loading="lazy" /></div>
         <span class="case-tag">Field study · E-commerce · DTC · Peak season</span>
         <p class="case-metric"><span data-count="61">0</span><span class="unit">%</span></p>
         <p class="case-metric-label">lower cost per completed task through the holiday surge</p>
