@@ -56,7 +56,15 @@ const PAGE_HERO = {
   'solutions-data': 'build', 'solutions-ts': 'trust',
 }
 /* pages whose hero backdrop is a video (filename in /media, .mp4); the PAGE_HERO image is the poster */
-const PAGE_VIDEO = { technology: 'clip-1-thread' }
+const PAGE_VIDEO = {
+  technology: 'clip-1-thread',         // red thread tying a knot
+  'solutions-cx': 'clip-3-face',       // hopeful face, screen glow
+  'solutions-backoffice': 'clip-4-flow', // night ops floor, red light-trails
+  about: 'clip-2-reach',               // human + robotic hand reaching
+  'solutions-data': 'clip-5-assemble', // particles assembling into a form
+  results: 'clip-6-growth',            // sprout growing, red thread spiralling
+  platform: 'clip-7-clasp',            // the clasp, human + machine bound
+}
 function renderPageHero(page) {
   const hero = document.querySelector('.page-hero')
   const img = PAGE_HERO[page]
@@ -67,9 +75,19 @@ function renderPageHero(page) {
   bg.setAttribute('aria-hidden', 'true')
   const vid = PAGE_VIDEO[page]
   bg.innerHTML = vid
-    ? `<video autoplay muted loop playsinline preload="metadata" poster="/media/${img}.jpg"><source src="/media/${vid}.mp4" type="video/mp4" /></video>`
+    ? `<video autoplay muted loop playsinline preload="auto" poster="/media/${img}.jpg"><source src="/media/${vid}.mp4" type="video/mp4" /></video>`
     : `<img src="/media/${img}.jpg" alt="" />`
   hero.prepend(bg)
+  // browsers ignore the `muted` attribute set via innerHTML, which blocks autoplay;
+  // force the property and kick off playback explicitly.
+  const video = bg.querySelector('video')
+  if (video) {
+    video.muted = true
+    video.setAttribute('muted', '')
+    const tryPlay = () => video.play().catch(() => {})
+    tryPlay()
+    video.addEventListener('loadeddata', tryPlay, { once: true })
+  }
 }
 
 /* PLACEHOLDER customer logos — swap public/logos/cust-*.svg for your real, cleared customers. */
